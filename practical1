@@ -1,0 +1,48 @@
+package jdbcapp;
+
+import java.sql.Connection;
+import java.sql.DriverManager;
+import java.sql.PreparedStatement;
+import java.sql.ResultSet;
+import java.sql.SQLException;
+
+public class Main {
+    public static void main(String[] args) throws SQLException {
+
+        try {
+            Class.forName("com.mysql.cj.jdbc.Driver");
+        } catch (Exception ex) {
+            ex.printStackTrace();
+        }
+
+        String url = "jdbc:mysql://localhost:3306/students";
+
+        Connection conn = DriverManager.getConnection(
+                url, "root", "Roshni2104");
+
+        // Insert record
+        PreparedStatement st = conn.prepareStatement(
+                "insert into info2 values (3,'Riya','female',20,'b.tech','valsad')");
+
+        int count = st.executeUpdate();
+        System.out.println(count + " rows affected");
+
+        // Select records
+        PreparedStatement st2 = conn.prepareStatement(
+                "select * from info2");
+
+        ResultSet rs = st2.executeQuery();
+
+        while (rs.next()) {
+            System.out.println(
+                    rs.getInt(1) + " " +
+                    rs.getString(2) + " " +
+                    rs.getString(3) + " " +
+                    rs.getInt(4) + " " +
+                    rs.getString(5) + " " +
+                    rs.getString(6));
+        }
+
+        conn.close();
+    }
+}
